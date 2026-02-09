@@ -5,12 +5,23 @@ MODEL_PATH = os.path.join(SCRIPT_DIR, "model_rotasi.joblib")
 
 nippos = sys.argv[1]
 
+from dotenv import load_dotenv
+
+# load .env
+load_dotenv()
+
+driver = os.getenv("DB_DRIVER")
+server = os.getenv("DB_SERVER")
+database = os.getenv("DB_NAME")
+username = os.getenv("DB_USER")
+password = os.getenv("DB_PASSWORD")
+
 conn = pyodbc.connect(
-    "DRIVER={ODBC Driver 17 for SQL Server};"
-    "SERVER=10.27.0.251;"
-    "DATABASE=ujilive;"
-    "UID=sa;"
-    "PWD=m3led4k3x_;"
+    f"DRIVER={{{driver}}};"
+    f"SERVER={server};"
+    f"DATABASE={database};"
+    f"UID={username};"
+    f"PWD={password};"
 )
 
 query = """ WITH MutasiTerakhir AS (

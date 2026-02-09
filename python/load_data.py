@@ -23,13 +23,6 @@ conn = pyodbc.connect(
     f"PWD={password};"
 )
 
-# conn = pyodbc.connect(
-#     "DRIVER={ODBC Driver 17 for SQL Server};"
-#     "SERVER=10.27.0.251;"
-#     "DATABASE=ujilive;"
-#     "UID=sa;"
-#     "PWD=m3led4k3x_;"
-# )
 
 query = """
 WITH MutasiTerakhir AS (

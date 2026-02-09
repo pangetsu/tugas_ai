@@ -8,5 +8,5 @@ __pycache__/
 # model
 *.joblib
 
-# node
-node_modules/
+# # node
+# node_modules/
